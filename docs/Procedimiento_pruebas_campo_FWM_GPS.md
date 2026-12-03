@@ -5,11 +5,20 @@ Registrar la revisión **realmente instalada** antes de aplicar sus límites.
 
 ## 1. Objetivo y alcance
 
-Localizar y corregir el fallo observado en esta instalación:
+Localizar y corregir el fallo del conjunto, separando las revisiones probadas.
+El historial aclarado por el usuario el 2026-12-03 es:
 
-> GPS y equipo FWM se comunican individualmente con el portátil. Al conectar
-> ambos al mismo switch, no se visualiza el GPS y el programa FWM queda en
-> la pantalla de inicialización, como si no detectara ninguno.
+| Revisión | Prueba comunicada | Resultado / pendiente |
+|---|---|---|
+| 4.0 | Red completa, con el equipo físico | Funcionaba inicialmente; aproximadamente al minuto el programa quedaba inactivo, descrito por el usuario como «saturación» |
+| 4.1 | Usada por el usuario solo con simulador, sin Compact15 | No hay todavía validación con la Compact15 física; identificar simulador, versión y duración |
+
+La descripción anterior de ausencia de GPS/controlador en la pantalla no debe
+presentarse como un fallo de integración demostrado de la **4.1**.
+Tampoco está demostrado que la inactividad de la 4.0 sea saturación de TCP,
+memoria, CPU o una cola: es un síntoma pendiente de correlacionar con evidencia.
+La primera validación objetivo en cliente será **4.1 + Compact15 física**,
+sin declarar que resolverá el bloqueo por haber pasado pruebas simuladas.
 
 **Aclaración aportada el 2026-12-03:** el cliente ya utiliza habitualmente la
 secuencia de arranque del manual y la ha tenido en cuenta al aparecer el fallo.
@@ -20,6 +29,8 @@ El GPS puede permanecer conectado al switch durante el arranque.
 La prioridad de la visita es comparar el tráfico individual con el conjunto,
 verificar las identidades reales y la fuente GPS `Server`, y localizar qué
 comunicación no se establece o se interrumpe al integrar los dos equipos.
+No basta con inicializar: hay que superar ampliamente el minuto en que fallaba
+la 4.0 y completar la prueba sostenida del apartado 8.
 
 Topología que se va a probar:
 
@@ -109,6 +120,7 @@ Completar con valores reales; no copiar las direcciones de la simulación.
 | Destino FWM configurado (IP:puerto) | ______ |
 | COM virtual y aplicación que lo abre, si aplica | ______ / No aplica |
 | Tiempo habitual de inicialización por separado | ______ |
+| Simulador usado con 4.1, versión y duración ensayada | ______ |
 | Wi-Fi, VPN y otros adaptadores activos | ______ |
 
 ### Lo que especifica el manual Dynatest
@@ -354,14 +366,21 @@ Si el controlador no responde a ping tampoco en B, no usar eso como fallo nuevo.
 
 Restaurar el perfil original completo del programa, incluido GPS si se había
 deshabilitado de forma documentada en B. No cambiar puertos durante esta fase.
+Registrar revisión instalada y frecuencia NMEA. Mantener el montaje y la
+configuración comparables con los usados en 4.0; empezar por 4.1, que aún no
+está validada con Compact15 física. No reinstalar 4.0 de forma rutinaria:
+solo repetirla si hace falta una referencia y se autoriza la carga/recuperación.
 
 1. Iniciar `D-ambos-con-FWM.pcapng` **antes** de abrir el puente TCP/COM, si
    existe, y el programa FWM. Si se hace un arranque eléctrico autorizado,
    capturar también desde antes de encender CP15 y respetar el apartado 3.
    Abrir solo las aplicaciones necesarias. Para GPS Ethernet directo, verificar
    `Source = Server`, IP del Arduino y NMEA 15919, sin añadir un puente.
-2. Anotar las horas de apertura, conexión e inicialización. Capturar la
-   pantalla de espera si se bloquea, sin reiniciar aún.
+2. Anotar las horas de apertura, conexión e inicialización. Observar al menos
+   cinco minutos cada intento, salvo que falle antes; registrar estado a los
+   30, 60, 90, 120 y 300 segundos desde la conexión. Si falla, guardar la
+   pantalla y el instante, sin reiniciar aún. Distinguir espera de arranque,
+   ventana que no responde, pérdida de coordenadas y pérdida del controlador.
 3. Registrar las conexiones Windows y sus procesos:
 
    ```powershell
@@ -390,6 +409,14 @@ deshabilitado de forma documentada en B. No cambiar puertos durante esta fase.
 7. Tras obtener un arranque correcto, repetir tres arranques completos de
    la aplicación, cerrando sus conexiones entre intentos. No implica tres
    cortes de alimentación del controlador.
+
+Si reaparece la inactividad alrededor del minuto, abrir el Administrador de
+tareas y registrar CPU/memoria del proceso FWM y del puente, si existe,
+comparándolas con los primeros segundos. Estos valores no prueban por sí solos
+una saturación. Correlacionar la misma hora con ventanas TCP, retransmisiones,
+tramas GGA y comunicación CP15. Si se consulta `status`, guardar sus
+contadores y su evolución, anotando la conexión adicional.
+Conservar la captura original antes de ensayar cambios de frecuencia o formato.
 
 ## 5. Captura de tráfico y evidencias mínimas
 
@@ -527,6 +554,7 @@ Una captura corta durante el fallo puede ser más útil que otra larga sin él.
 | A / B / C / D / E: pasa, falla o no realizada | ______ |
 | Primera fase que falla y hora exacta | ______ |
 | Síntoma y secuencia reproducible | ______ |
+| Tiempo desde conexión hasta la inactividad y revisión probada | ______ |
 | Causa confirmada / hipótesis aún pendiente | ______ |
 | Cambio aplicado, valor anterior y nuevo | ______ |
 | Evidencia antes/después y repetición superada | ______ |
@@ -538,6 +566,10 @@ Una captura corta durante el fallo puede ser más útil que otra larga sin él.
 | Ubicación autorizada de evidencias y conformidad del cliente | ______ |
 
 ### Qué aporta la simulación previa
+
+Separar el simulador usado por el usuario con 4.1 (anotar cuál en la hoja
+de configuración) del siguiente banco host ejecutado durante la investigación.
+No sumar sus resultados como si fueran una sesión con Compact15 real.
 
 El 2026-12-03 se probaron tres instancias del sketch Rev.4.1 mediante un
 adaptador host con IP, MAC y puertos externos distintos en Linux:
