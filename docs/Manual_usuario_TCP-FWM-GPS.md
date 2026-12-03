@@ -53,6 +53,10 @@ marcha, el LED rojo se apaga y la posición vuelve a actualizarse.
 
 ## Si algo no funciona
 
+Si GPS y FWM funcionan por separado pero fallan al conectarlos al mismo
+switch, seguir el [procedimiento de pruebas y puesta en servicio](Procedimiento_pruebas_campo_FWM_GPS.md)
+antes de modificar la configuración o reinstalar el programa.
+
 | Qué ocurre | Qué hacer |
 |---|---|
 | Los LED no se encienden al conectar el equipo | Revisa que el cable USB-C esté bien conectado y que la fuente de alimentación esté encendida. |

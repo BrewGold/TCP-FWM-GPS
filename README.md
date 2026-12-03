@@ -5,6 +5,7 @@ Sistema GNSS para Dynatest FWD con receptor ArduSimple simpleRTK3B Budget (UM980
 ## Documentación
 
 - [Índice de documentación, materiales y manuales](docs/README.md)
+- [Procedimiento de pruebas y puesta en servicio en cliente](docs/Procedimiento_pruebas_campo_FWM_GPS.md)
 - [Arquitectura actual](docs/system-architecture.md)
 - [Configuración del UM980 y Galileo HAS](docs/CONFIGURACION_UM980.md)
 - [Desarrollo y validación](docs/PROGRAMACION.md)
