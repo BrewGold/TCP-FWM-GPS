@@ -13,6 +13,14 @@ El historial aclarado por el usuario el 2026-12-03 es:
 | 4.0 | Red completa, con el equipo físico | Funcionaba inicialmente; aproximadamente al minuto el programa quedaba inactivo, descrito por el usuario como «saturación» |
 | 4.1 | Usada por el usuario solo con simulador, sin Compact15 | No hay todavía validación con la Compact15 física; identificar simulador, versión y duración |
 
+**Precisión posterior del síntoma:** el GPS funciona durante horas sin fallos
+con el programa del portátil cuando está solo. Al unirlo con Compact15 no se
+puede pasar al proceso de uso del controlador. Esta es la reproducción
+prioritaria: documentar pantalla y detección del controlador, no limitarse a
+esperar una congelación después de comenzar a trabajar.
+Registrar qué revisión corresponde a cada intento para distinguir este bloqueo
+de inicialización del episodio de inactividad al minuto descrito anteriormente.
+
 La descripción anterior de ausencia de GPS/controlador en la pantalla no debe
 presentarse como un fallo de integración demostrado de la **4.1**.
 Tampoco está demostrado que la inactividad de la 4.0 sea saturación de TCP,
@@ -30,7 +38,9 @@ La prioridad de la visita es comparar el tráfico individual con el conjunto,
 verificar las identidades reales y la fuente GPS `Server`, y localizar qué
 comunicación no se establece o se interrumpe al integrar los dos equipos.
 No basta con inicializar: hay que superar ampliamente el minuto en que fallaba
-la 4.0 y completar la prueba sostenida del apartado 8.
+la 4.0 y completar la prueba sostenida del apartado 8 **una vez resuelta la
+entrada al modo de uso**. No dedicar la visita a repetir horas de GPS aislado:
+la fase A es una referencia corta para comparar con el conjunto.
 
 Topología que se va a probar:
 
@@ -143,6 +153,7 @@ versión DDC conserva estas opciones; no extrapolar a otra unidad.
 | GPS Ethernet de ejemplo | Configura un Trimble BX982 con IP 192.168.1.19, NMEA/GGA a 10 Hz y escucha 15919; DDC apunta a ese servidor y puerto | §14.1.3, PDF 130–132 (14-118 a 14-120) |
 | Datos GPS admitidos | GGA, como máximo 10 Hz; a 10 Hz no deben enviarse otras sentencias por esa salida. Admite GPS Ethernet en switch del vehículo | §18.1.2, PDF 162 (18-150) |
 | Esperas de DDC | `Autostart` lanza FwdWin/applets tras establecer comunicación; `Last COM Port` puede causar demora con algunos drivers serie/Bluetooth | §4.1.5, PDF 39 (4-27) |
+| Pantalla de entrada DDC | Si el número de serie FWD sigue pálido, revisar comunicación/alimentación/PARK; los iconos permiten elegir qué applets se lanzan con Start | §9.3–§9.3.1, PDF 69 (9-57) |
 | Timeout del controlador | Error 603: comprobar arranque, cables, alimentación, adaptador y `Setup → Processor → Embedded` | §20, PDF 183–184 (20-171 a 20-172) |
 
 **No asignar 192.168.1.99 al controlador:** es la IP del **PC en la figura**.
@@ -364,6 +375,42 @@ Si el controlador no responde a ping tampoco en B, no usar eso como fallo nuevo.
 
 ### Fase D: ambos conectados, programa FWM
 
+#### D0/D1: distinguir detección del controlador y lanzamiento del GPS
+
+Es la comparación prioritaria para el síntoma precisado por el usuario.
+Conservar los dos cables Ethernet conectados al switch y el orden de arranque
+habitual. No cambiar IP, puertos, firmware o cableado entre los dos intentos.
+
+1. Fotografiar la pantalla inicial DDC: número de serie elegido, su aspecto
+   pálido/activo, estado de Start, applet GPS y mensajes exactos.
+   §9.3 del manual, PDF 69, asocia el número de serie persistentemente pálido
+   con un problema de disponibilidad/comunicación del equipo; no con la calidad
+   del fix GPS por sí sola.
+2. Guardar el estado original de `Autostart` y del icono GPS. Si la versión
+   instalada lo permite y el operador lo autoriza, desactivar temporalmente
+   `Autostart` para controlar el inicio manualmente.
+3. **D0:** con las aplicaciones anteriores cerradas, dejar el icono del applet
+   GPS en gris mediante el selector de DDC y abrir/iniciar el conjunto.
+   §9.3.1 documenta que los iconos coloreados se lanzan al pulsar Start.
+   Registrar si DDC detecta CP15 y permite pasar al uso. No realizar una
+   adquisición que requiera GPS en este ensayo de aislamiento.
+4. Cerrar ordenadamente las aplicaciones, sin dejar un proceso GPS previo.
+   **D1:** repetir con el icono GPS coloreado, manteniendo el resto igual.
+   Capturar separadamente `D0-GPS-no-lanzado.pcapng` y
+   `D1-GPS-lanzado.pcapng`, desde antes de abrir DDC.
+5. Si D0 permite entrar y D1 no, se ha localizado una diferencia asociada al
+   lanzamiento/configuración del applet, **no una causa interna demostrada**.
+   Revisar su fuente `Server`, destino y tráfico junto con el del controlador.
+6. Si ambos bloquean la detección aun sin lanzar el applet, comparar con B
+   manteniendo el foco en el efecto de conectar el dispositivo a la red.
+   Un icono gris no demuestra que DDC deje de explorar hardware: comprobar
+   las conexiones reales en la captura antes de descartar software.
+7. Restaurar los selectores y `Autostart` originales, o los ajustes finales
+   acordados. Si esa versión no permite la comparación, marcarla no realizada
+   y conservar la evidencia sin forzar modos no soportados.
+
+#### D: ensayo integrado con el GPS habilitado
+
 Restaurar el perfil original completo del programa, incluido GPS si se había
 deshabilitado de forma documentada en B. No cambiar puertos durante esta fase.
 Registrar revisión instalada y frecuencia NMEA. Mantener el montaje y la
@@ -376,7 +423,9 @@ solo repetirla si hace falta una referencia y se autoriza la carga/recuperación
    capturar también desde antes de encender CP15 y respetar el apartado 3.
    Abrir solo las aplicaciones necesarias. Para GPS Ethernet directo, verificar
    `Source = Server`, IP del Arduino y NMEA 15919, sin añadir un puente.
-2. Anotar las horas de apertura, conexión e inicialización. Observar al menos
+2. Anotar las horas de apertura, conexión e inicialización. Si no permite
+   pasar al uso, registrar si la espera sucede antes de detectar el número
+   de serie, al pulsar Start o al lanzar un applet. Observar al menos
    cinco minutos cada intento, salvo que falle antes; registrar estado a los
    30, 60, 90, 120 y 300 segundos desde la conexión. Si falla, guardar la
    pantalla y el instante, sin reiniciar aún. Distinguir espera de arranque,
@@ -486,6 +535,7 @@ un firmware personalizado, prepararlo y validarlo aparte, con copia del anterior
 | B falla en una configuración que antes funcionaba | Recuperar su referencia y comparar switch/cableado/perfil; no culpar al GPS desconectado |
 | A y B pasan; C falla | Revisar identidades, subred, rutas, switch y alimentación compartida; conservar ARP y evidencia del enlace |
 | C pasa; D falla y no aparece la comunicación esperada en alguna dirección | Revisar inicialización, solicitud CP15→host, fuente GPS, perfil y secuencia; no es prueba de que el destino esté averiado |
+| D0 permite usar CP15 con el GPS físicamente conectado, pero D1 no | Comparar lanzamiento/configuración y tráfico del applet; no atribuirlo sin más a colisión física o saturación |
 | D abre ambos, pero uno no entrega lo que entregaba en A/B | Identificar flujo, cierres y consumo; comparar comandos/carga del cliente con la referencia |
 | D recibe GGA, pero no muestra GPS o no inicializa el conjunto | Escalar con flujo real, perfil y logs de FWM/puente; no cambiar formato/fix sin requisito del fabricante |
 | D pasa; falla al reconectar o durante E | Registrar secuencia exacta y recuperación; revisar cliente, enlace y transporte sin atribuir causa por anticipado |
