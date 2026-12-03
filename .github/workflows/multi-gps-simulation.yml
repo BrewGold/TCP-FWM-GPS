@@ -1,0 +1,37 @@
+name: Multi-GPS TCP simulation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/multi-gps-simulation.yml
+      - tools/MultiGpsSimulation/**
+      - firmware/arduino/RS232-RWM-GPS_V4-1/**
+      - firmware/tests/**
+
+permissions:
+  contents: read
+
+jobs:
+  different-identities:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Simulate three GPS with different IPs, MACs and ports
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/fwm-multi-gps"
+          sudo python3 tools/MultiGpsSimulation/run.py \
+            --case different-ports --output "$RUNNER_TEMP/fwm-multi-gps" \
+            2>&1 | tee "$RUNNER_TEMP/fwm-multi-gps/run.log"
+      - name: Save packet capture and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multi-gps-different-identities
+          path: |
+            ${{ runner.temp }}/fwm-multi-gps/*.pcap
+            ${{ runner.temp }}/fwm-multi-gps/*.json
+            ${{ runner.temp }}/fwm-multi-gps/*.log
+          retention-days: 7

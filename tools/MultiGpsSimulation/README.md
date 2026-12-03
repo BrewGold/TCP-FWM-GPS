@@ -87,6 +87,16 @@ ARP/TCP: captura vacia, contadores TX/RX a cero y vecinos vacios. Incluso
 de un fallo del firmware en ese escenario ni una captura TCP valida que analizar.
 El script se detuvo con error, sin convertir ese resultado en un exito.
 
+### Ejecucion en GitHub Actions
+
+El workflow **Multi-GPS TCP simulation** ejecuta el escenario `different-ports`
+en un runner Ubuntu 24.04 al actualizar una PR que afecte al banco o a sus
+dependencias. Tambien admite ejecucion manual cuando el workflow este en la
+rama por defecto. Tiene permisos de solo lectura y un limite de cinco minutos.
+El artefacto `multi-gps-different-identities` conserva PCAP, JSON y logs durante
+siete dias, incluso si falla la prueba. El runner no ejecuta FWM Windows ni
+prueba hardware fisico; se mantienen los limites del adaptador descritos arriba.
+
 ## Como separar red, firmware y FWM en el banco real
 
 El firmware conserva la MAC fija `de:ad:be:ef:fe:ed`, IP de respaldo
