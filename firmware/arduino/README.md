@@ -170,6 +170,11 @@ No son una simulación del stack TCP de Windows ni de los tiempos físicos W5500
    `status`, pausas máximas de COM2/loop y aceptación de posiciones durante
    una sesión prolongada. Un éxito host/build no sustituye esta validación.
 
+Para el caso de varias unidades, consultar el
+[banco de simulación multi-GPS y captura TCP](../../tools/MultiGpsSimulation/README.md).
+Incluye un escenario con IP, MAC y puertos distintos; distingue la prueba
+localhost del banco Ethernet y de la validación real con FWM.
+
 ### Rev.4.0: Metro RP2040, shield sin cambios
 
 Base completa: `RS232-RWM-GPS_V3-0.ino`, conservada sin modificaciones.
