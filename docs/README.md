@@ -9,6 +9,7 @@ estado del proyecto y la selección del firmware, empieza en el
 | Tema | Documento | Uso |
 |---|---|---|
 | Manual de usuario TCP-FWM-GPS | [Guía de uso en campo](Manual_usuario_TCP-FWM-GPS.md) | Conexiones externas, orientación, uso con FWM, indicadores y recuperación de UM980/HAS |
+| Puesta en servicio del conjunto | [Procedimiento de pruebas en cliente](Procedimiento_pruebas_campo_FWM_GPS.md) | GPS y FWM en el mismo switch: pruebas aisladas/conjuntas, captura TCP, aceptación y parte de visita |
 | Arquitectura | [Arquitectura del sistema](system-architecture.md) | Componentes, conexiones y diferencias entre FWM e IRI |
 | UM980 / RTK3B Budget | [Configuración del UM980](CONFIGURACION_UM980.md) | Restauración, NMEA por COM1/COM3, Galileo E6-HAS y persistencia |
 | Desarrollo y validación | [Programación](PROGRAMACION.md) | Pruebas, estado de validación y referencias para desarrolladores |
