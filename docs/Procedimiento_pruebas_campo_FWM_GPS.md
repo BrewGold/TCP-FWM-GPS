@@ -11,6 +11,16 @@ Localizar y corregir el fallo observado en esta instalación:
 > ambos al mismo switch, no se visualiza el GPS y el programa FWM queda en
 > la pantalla de inicialización, como si no detectara ninguno.
 
+**Aclaración aportada el 2026-12-03:** el cliente ya utiliza habitualmente la
+secuencia de arranque del manual y la ha tenido en cuenta al aparecer el fallo.
+No se parte de que haya abierto DDC antes de tiempo. Se conserva esa secuencia
+como condición de referencia, no como solución propuesta ni causa confirmada.
+El GPS puede permanecer conectado al switch durante el arranque.
+
+La prioridad de la visita es comparar el tráfico individual con el conjunto,
+verificar las identidades reales y la fuente GPS `Server`, y localizar qué
+comunicación no se establece o se interrumpe al integrar los dos equipos.
+
 Topología que se va a probar:
 
 ```text
@@ -154,6 +164,9 @@ la base/licencia de equipo puede dejar DDC en modo simulador.
 No compartir estas bases del cliente en el repositorio.
 
 ### Arranque de referencia Compact15
+
+El cliente indica que ya sigue este procedimiento. Registrar su ejecución
+sin convertir su repetición en el diagnóstico principal del fallo conjunto.
 
 Con el equipo estacionado y asegurado por el operador, seguir §9.1:
 
