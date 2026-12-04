@@ -11,22 +11,43 @@ El historial aclarado por el usuario el 2026-12-03 es:
 | Revisión | Prueba comunicada | Resultado / pendiente |
 |---|---|---|
 | 4.0 | Red completa, con el equipo físico | Funcionaba inicialmente; aproximadamente al minuto el programa quedaba inactivo, descrito por el usuario como «saturación» |
-| 4.1 | Usada por el usuario solo con simulador, sin Compact15 | No hay todavía validación con la Compact15 física; identificar simulador, versión y duración |
+| 4.1 | Ensayo IRI físico en el equipo de la prueba anterior de 4.0, según confirma el usuario | Los archivos aportados contienen posiciones y datos del recorrido; aclarar el resultado y duración de cada otro intento |
 
-**Precisión posterior del síntoma:** el GPS funciona durante horas sin fallos
-con el programa del portátil cuando está solo. Al unirlo con Compact15 no se
-puede pasar al proceso de uso del controlador. Esta es la reproducción
-prioritaria: documentar pantalla y detección del controlador, no limitarse a
-esperar una congelación después de comenzar a trabajar.
-Registrar qué revisión corresponde a cada intento para distinguir este bloqueo
-de inicialización del episodio de inactividad al minuto descrito anteriormente.
+**Actualización del 2026-12-04:** existen tres equipos completos. El mismo
+TCP-FWM-GPS físico se probó en el conjunto inicial y en otro donde se había
+observado el problema. El usuario aclara que la Compact15 del ensayo aportado
+está configurada para IRI y el vehículo se desplaza de forma continua.
+El GPS solo funcionaba durante horas con el programa del portátil; al unirlo
+con la Compact15 no se podía pasar al uso en el caso problemático.
+La identidad física exacta de cada Compact15, los perfiles y el resultado de
+la tercera unidad deben verificarse, no deducirse del nombre del modelo.
 
-La descripción anterior de ausencia de GPS/controlador en la pantalla no debe
-presentarse como un fallo de integración demostrado de la **4.1**.
-Tampoco está demostrado que la inactividad de la 4.0 sea saturación de TCP,
+Esta comparación reduce la probabilidad de un defecto constante del GPS, pero
+**no descarta** una interacción entre firmware, configuración, red y Compact15.
+Priorizar la diferencia entre equipos y documentar pantalla, detección y
+tráfico del controlador, no limitarse a esperar una congelación.
+
+El usuario confirma que los archivos del ensayo IRI corresponden al equipo
+donde antes se había probado 4.0 y que el GPS llevaba **Rev.4.1** al generarlos.
+El resultado evidencia adquisición y registro en ese ensayo, pero no identifica
+por sí solo el origen de la incidencia inicial ni garantiza sesiones más largas.
+No está demostrado que la inactividad anterior de la 4.0 sea saturación de TCP,
 memoria, CPU o una cola: es un síntoma pendiente de correlacionar con evidencia.
-La primera validación objetivo en cliente será **4.1 + Compact15 física**,
-sin declarar que resolverá el bloqueo por haber pasado pruebas simuladas.
+
+El programa exportador indica `RspWin 2.8.21`; confirmar que versión y perfil
+correspondan a cada prueba posterior. El manual FWD consultado es de 2017:
+confirmar aplicabilidad de las opciones en RspWin y en el controlador real.
+
+**IRI es movimiento continuo y no requiere promediar ni bloquear posiciones.**
+El [anexo TCP-IRI-GPS](../anexos/TCP-IRI-GPS/README.md) es independiente de
+FWM y está previsto precisamente para ese uso: utiliza la posición GNSS directa,
+sin promedio, bloqueo, IMU ni offset, y conserva el fix de entrada. Su desarrollo
+y validación física siguen pendientes. **El ensayo aportado usó Rev.4.1 FWM,
+no demuestra que TCP-IRI-GPS esté probado**. Rev.4.1 conserva su propia lógica
+de promedio/bloqueo y posible offset; una pasada continua satisfactoria no
+demuestra que esos comportamientos cumplan los requisitos del equipo IRI.
+Definir y validar por separado firmware, formato/fix y corrección geométrica
+antes de cargar el anexo en el equipo del cliente.
 
 **Aclaración aportada el 2026-12-03:** el cliente ya utiliza habitualmente la
 secuencia de arranque del manual y la ha tenido en cuenta al aparecer el fallo.
@@ -226,6 +247,54 @@ pertenecer a una subred compatible según sus máscaras. Las MAC también
 deben ser distintas. **No es necesario que dos servidores con IP diferentes
 usen puertos distintos**; no cambiar el puerto FWM sin documentación.
 
+## Comparación entre las tres instalaciones
+
+Identificar cada conjunto sin suponer que comparten portátil, switch o perfil:
+**A** = inicial, funciona; **B** = equipo con incidencia anterior y ensayo IRI
+aportado; **C** = tercera unidad, resultado por comprobar. Confirmar si la
+Compact15 es la misma unidad física o del mismo modelo en cada comparación.
+El mismo GPS se usará como referencia sin reprogramarlo ni
+restablecerlo. Anotar cuándo se traslada y su firmware, IP/MAC y configuración
+efectiva: DHCP puede darle otra IP según la red, aunque sea la misma unidad.
+
+| Dato | A: funciona | B: incidencia previa / ensayo IRI | C: por comprobar |
+|---|---|---|---|
+| Fecha, GPS físico / firmware y tiempo de ensayo | ______ | ______ | ______ |
+| Compact15: modelo, serie y firmware | ______ | ______ | ______ |
+| Portátil: identificador y nombre Windows | ______ | ______ | ______ |
+| DDC/FwdWin: versión y perfil / serie seleccionada | ______ | ______ | ______ |
+| Applet GPS: fuente, IP, puerto y Autostart | ______ | ______ | ______ |
+| IP/máscara/MAC de PC, GPS y Compact15 | ______ | ______ | ______ |
+| DHCP/router o estática; switch y cableado | ______ | ______ | ______ |
+| Resultado / pantalla y tiempos / primer y segundo pitido | ______ | ______ | ______ |
+| Captura y logs | ______ | ______ | ______ |
+
+1. Reproducir A y B con **su montaje habitual** y el mismo GPS, anotando
+   revisión y tiempo. A es referencia, no prueba de que B tenga igual
+   configuración. Registrar si B sigue fallando o funciona con 4.1 y en qué
+   condiciones. Comprobar C solo con autorización y registrar su resultado.
+2. Comparar primero sin modificar: identidad y perfil DDC (incluido modo
+   simulación/licencia), ajustes del applet `Server`, nombres de host,
+   rutas/máscaras, topología Remote Control Box, alimentación y switch.
+   Capturar el arranque en ambos ensayos, no solo el tráfico GPS.
+3. Si A y B difieren, aislar **una** variable por vez: por ejemplo, ensayar
+   un cable o switch de referencia y comparar B antes/después. Documentar
+   que sustituir solo el switch no cambia la Compact15 ni el portátil.
+4. Intercambiar portátiles solo con autorización y compatibilidad/licencia
+   confirmadas por el responsable. Hacer copia de configuración y calibración,
+   registrar/respaldar las bases de ambos y seguir las instrucciones Dynatest.
+   La Compact15 puede requerir adquirir el nombre del nuevo host y tardar más.
+   No copiar ni sobrescribir bases, licencias o calibraciones entre equipos,
+   ni modificar nombre Windows o dominio como atajo.
+5. Si el mismo portátil autorizado funciona con A y falla con B, aumenta la
+   sospecha sobre las diferencias de Compact15, cableado/red y configuración
+   de B, pero **no se aísla solo la Compact15**. Si B funciona con otro
+   portátil autorizado, investigar configuración, ruta, permisos o DDC del
+   portátil original; tampoco demuestra una causa única.
+6. Volver a conectar todo como estaba después de cada comparación y restaurar
+   perfiles, ajustes y cables. No trasladar la Compact15 ni intervenir en
+   conexiones eléctricas/hidráulicas sin autorización y procedimiento seguro.
+
 ### Preparar el registro en Windows
 
 Abrir **PowerShell**. La siguiente carpeta nueva evita sobrescribir la visita
@@ -414,8 +483,9 @@ habitual. No cambiar IP, puertos, firmware o cableado entre los dos intentos.
 Restaurar el perfil original completo del programa, incluido GPS si se había
 deshabilitado de forma documentada en B. No cambiar puertos durante esta fase.
 Registrar revisión instalada y frecuencia NMEA. Mantener el montaje y la
-configuración comparables con los usados en 4.0; empezar por 4.1, que aún no
-está validada con Compact15 física. No reinstalar 4.0 de forma rutinaria:
+configuración comparables con los usados en 4.0; verificar 4.1 en el perfil
+y las condiciones objetivo. El ensayo IRI aportado ya muestra una adquisición
+física con 4.1. No reinstalar 4.0 de forma rutinaria:
 solo repetirla si hace falta una referencia y se autoriza la carga/recuperación.
 
 1. Iniciar `D-ambos-con-FWM.pcapng` **antes** de abrir el puente TCP/COM, si
@@ -549,6 +619,8 @@ secuencia frágil sin documentarla y acordarla con el cliente.
 
 Estos son mínimos propuestos para la visita, no una certificación ni tiempos
 garantizados por Dynatest. Acordar requisitos de posición/HAS con el cliente.
+**Distinguir perfil FWM con paradas de perfil IRI continuo**: no aplicar el
+criterio de parada/promedio FWM como requisito de una pasada IRI.
 
 - [ ] Direccionamiento, perfiles, versiones y cableado finales documentados;
   no quedan cambios temporales ni aplicaciones de prueba ocupando puertos.
@@ -558,9 +630,17 @@ garantizados por Dynatest. Acordar requisitos de posición/HAS con el cliente.
   pérdida de controlador ni desaparición inesperada del GPS.
 - [ ] El operador confirma posiciones plausibles y nuevas en el trabajo de
   prueba. No confundir una posición LOCKED intencionada con falta de datos.
-- [ ] En zona segura y solo con autorización, comprobar movimiento, parada,
+- [ ] **Solo perfil FWM con paradas:** en zona segura y solo con autorización,
+  comprobar movimiento, parada,
   promedio de unos 15 s según configuración, bloqueo y retorno a movimiento.
   Interpretar LED y montaje con el [manual de usuario](Manual_usuario_TCP-FWM-GPS.md).
+- [ ] **Solo perfil IRI continuo:** con conductor y tramo autorizados, comprobar
+  inicialización y adquisición durante una pasada continua; registrar distancia,
+  tiempos, continuidad GPS y archivos exportados. No manipular ordenador ni
+  realizar cambios de red mientras se conduce. No exigir promedio ni bloqueo.
+  Rev.4.1 FWM no equivale al firmware independiente TCP-IRI-GPS; si se prueban
+  paradas o velocidad cero en banco, verificar que el firmware destinado a IRI
+  tampoco promedie ni bloquee la posición.
 - [ ] Si se exige HAS, confirmar en diagnóstico y esperar su convergencia;
   no declarar aceptación de HAS solo porque se recibe GGA o hay un fix de salida 4.
 - [ ] Una desconexión/reconexión controlada **solo del Ethernet del GPS**,
@@ -632,3 +712,31 @@ cero. La ejecución está referenciada en la
 ni se reprodujo el comportamiento eléctrico/SPI del W5500.** Los puertos
 externos se mapearon a los lógicos del sketch. Esta prueba no valida la
 instalación del cliente ni descarta el fallo conjunto comunicado.
+
+### Ensayo IRI físico aportado el 2026-12-04
+
+El usuario identifica los dos archivos como resultado del equipo donde había
+probado Rev.4.0 y confirma que en esta pasada el GPS llevaba **Rev.4.1**.
+El encabezado del RSP indica `RspWin 2.8.21`; no identifica por sí mismo el
+firmware del GPS. Los dos archivos tienen el mismo identificador de sesión.
+No se incorporan archivos, coordenadas ni datos de la ruta al repositorio.
+
+- El RSP contiene **2.563 registros 5280 con coordenadas** y 17.931 registros
+  de tipo 5405; además contiene 180 registros 5406 y 180 de tipo 5407.
+  La interpretación detallada de los campos RSP requiere su especificación.
+- El GPX contiene **181 puntos de ruta**, todos con coordenadas distintas;
+  el último identificador de distancia es aproximadamente **1,793 km**.
+- Los tiempos del GPX abarcan **7 min 01 s**. Entre sus dos primeros puntos
+  hay 160,5 s. Los nombres de puntos sugieren un espaciado por distancia
+  (normalmente 0,01 km), no por tiempo fijo; ese intervalo no demuestra por
+  sí solo que el vehículo estuviera detenido ni que hubiera un fallo.
+- Los registros 5280 abarcan **4 min 44,7 s** según el campo horario; su
+  mayor salto consecutivo es 11,6 s al comienzo y después ninguno supera
+  un segundo. En GPX hay dos pares de puntos consecutivos con igual marca
+  temporal. Investigar si afectan al uso requerido; no son prueba por sí
+  solos de pérdida TCP ni de error del firmware.
+
+Los archivos demuestran que se registraron datos de recorrido y posiciones
+en esa sesión, no que todos los datos sean correctos ni que el TCP o FWM
+hayan funcionado sin pausa; no contienen una captura TCP. Tampoco permiten
+afirmar duración estable de horas, calidad HAS o precisión metrológica de IRI.
