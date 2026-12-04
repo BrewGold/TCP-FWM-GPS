@@ -321,6 +321,74 @@ $GpsNmeaPort = 15919 # Cambiar solo si la instalación usa otro puerto.
 $GpsDiagPort = 15920
 ```
 
+### Prioridad: comparar la red Windows sin cambiarla
+
+Ejecutar en **ambos portátiles o configuraciones**, primero en el conjunto
+que funciona y después en el problemático, manteniendo el mismo GPS y
+registrando su firmware y dirección efectiva. Si es el mismo portátil,
+recoger igualmente ambos estados: al cambiar de red pueden cambiar DHCP,
+perfil y rutas. No conectar ambos conjuntos entre sí para hacer la comparación.
+
+Con los dos equipos Ethernet conectados, GPS y Compact15 encendidos y antes de
+abrir DDC/RspWin, guardar:
+
+```powershell
+Get-Date -Format o
+hostname
+ipconfig /all
+Get-NetIPConfiguration | Format-List
+Get-NetIPInterface -AddressFamily IPv4 |
+  Sort-Object InterfaceMetric |
+  Format-Table InterfaceAlias, InterfaceIndex, ConnectionState, Dhcp, InterfaceMetric
+route print -4
+arp -a
+Get-NetConnectionProfile | Format-Table Name, InterfaceAlias, NetworkCategory
+Get-NetFirewallProfile | Format-Table Name, Enabled, DefaultInboundAction, DefaultOutboundAction
+```
+
+Anotar IP y máscara real de cada nodo, Wi-Fi/VPN activas, DHCP y la interfaz
+elegida. Consultar la ruta a cada dirección real y, para el GPS, los dos
+servicios; sustituir las variables configuradas arriba. Es una conexión breve
+al servicio, no demuestra que DDC procese coordenadas:
+
+```powershell
+Find-NetRoute -RemoteIPAddress $GpsIp | Format-List
+Find-NetRoute -RemoteIPAddress $FwmIp | Format-List
+ping -n 4 $GpsIp
+ping -n 4 $FwmIp
+arp -a
+Test-NetConnection -ComputerName $GpsIp -Port $GpsNmeaPort -InformationLevel Detailed
+Test-NetConnection -ComputerName $GpsIp -Port $GpsDiagPort -InformationLevel Detailed
+```
+
+Si un comando no está disponible o requiere permisos, registrar el error y
+mantener `ipconfig`, `route print` y la captura como evidencias alternativas.
+Un ICMP sin respuesta no demuestra fallo. No abrir sondeos TCP en un puerto
+desconocido o exclusivo de Compact15.
+
+Iniciar la captura sin filtro según §5 **antes de abrir DDC/RspWin**; cuando
+aparezca el fallo, anotar la hora y, sin cerrar la aplicación, repetir:
+
+```powershell
+Get-Date -Format o
+arp -a
+route print -4
+netstat -ano
+```
+
+Comparar A frente a B: IP duplicada o ARP cambiante, máscara/ruta y adaptador
+elegido, perfil de red/firewall, solicitud de Compact15 al portátil y conexión
+al GPS. Un firewall distinto es una pista, no prueba de bloqueo: comprobar
+eventos/reglas o pedir al administrador una prueba controlada. Si los destinos
+y rutas son correctos pero no aparece una sesión esperada, revisar también
+perfil DDC y proceso. Si hay GGA en el flujo real del programa, eso confirma
+entrega de bytes a TCP, **no** que la aplicación los haya procesado.
+
+El RSP/GPX aportado muestra registros de una sesión exitosa, pero no contiene
+ARP, rutas ni captura de red: **no permite confirmar ni descartar un problema
+de configuración de Windows**. Guardar PCAP y transcripciones por separado,
+revisarlos por datos sensibles y compartirlos solo con autorización.
+
 Anotar la interfaz Ethernet usada. Si Wi-Fi/VPN tienen una ruta que se solapa
 con la red del equipo, registrar primero la situación y probar temporalmente
 sin esa conexión **solo con autorización y acceso local**; restaurarla al final.
