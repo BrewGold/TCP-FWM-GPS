@@ -4,6 +4,11 @@ Este anexo reúne el firmware, las pruebas host y sus dobles de hardware.
 Es una aplicación independiente de TCP-FWM-GPS, no una revisión del firmware
 FWM. Su desarrollo y validación física siguen pendientes.
 
+El [procedimiento de campo](../../docs/Procedimiento_pruebas_campo_FWM_GPS.md#ensayo-iri-físico-aportado-el-2026-12-04)
+resume una pasada IRI aportada por el usuario con el firmware **FWM Rev.4.1**.
+No es una prueba física del firmware independiente TCP-IRI-GPS ni sustituye
+la definición y validación de ese equipo.
+
 Abrir **`firmware/TCP-IRI-GPS/TCP-IRI-GPS.ino`**: carpeta Arduino autónoma con implementación
 real de `setup`/`loop`, LEDs, COM2 PIO y W5500 en el sketch, y parser/estado GNSS y
 generación NMEA en su archivo local `Gnss.h`. Se puede copiar **solo esa carpeta**.
