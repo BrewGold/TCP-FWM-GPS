@@ -4,10 +4,13 @@ Este documento resume el estado técnico actual y enlaza a las instrucciones
 reproducibles. La documentación está organizada en el
 [índice de docs](README.md).
 
-## Estado de validación (2026-11-17)
+## Estado de validación (2026-12-22)
 
-- **TCP-FWM-GPS Rev.4.1:** todas las pruebas realizadas fueron satisfactorias.
-  La recepción GNSS con fix 1, salida COM2 y NMEA por TCP fueron verificadas.
+- **TCP-FWM-GPS:** el usuario da el proyecto por terminado tras resolver un
+  conflicto de IP entre el portátil y el GPS. La recepción GNSS con fix 1,
+  salida COM2 y NMEA por TCP fueron verificadas en pruebas anteriores.
+  Los resultados individuales de todos los ensayos de estrés de banco no se
+  han comunicado; no se deducen del cierre del proyecto.
 - **Galileo HAS:** probado con la configuración UM980 vigente y converge
   correctamente.
 - **TCP-IRI-GPS:** el firmware y las pruebas host están documentados; el trabajo
