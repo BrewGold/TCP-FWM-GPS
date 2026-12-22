@@ -17,9 +17,12 @@ Sistema GNSS para Dynatest FWD con receptor ArduSimple simpleRTK3B Budget (UM980
 para movimiento continuo, incluida como anexo sin sustituir a TCP-FWM-GPS.
 Su desarrollo y validación física siguen pendientes.
 
-## Estado actual (2026-11-17)
+## Estado actual (2026-12-22)
 
-- TCP-FWM-GPS: **todas las pruebas realizadas satisfactorias**.
+- TCP-FWM-GPS: **terminado**, según confirmación del usuario.
+- La incidencia de conexión conjunta se resolvió al corregir una IP duplicada:
+  el portátil y el GPS usaban `192.168.1.22`; se cambió el portátil a
+  `192.168.1.25`. Es la configuración de esa instalación, no una IP universal.
 - GNSS, salida COM2 y NMEA por TCP verificados con fix autónomo (fix 1).
 - Galileo HAS probado con la última configuración; **converge correctamente**.
 - Pendiente: continuar el trabajo y las pruebas de **TCP-IRI-GPS**.
@@ -106,9 +109,11 @@ software, guías vigentes y documentos históricos.
 - **Rev.4.0, IRI y `shared/` intactos**. Conserva GNSS, IMU, promedio/bloqueo,
   COM2, fix de salida histórico y `$GPGGA` con checksum/CRLF. No descarta la
   primera posición al iniciar F4 en FWM. No requiere cambios en DiagTelnetWin.
-- Build real Metro RP2040 y pruebas host con sanitizers superados;
-  **banco W5500/Windows/FWM pendiente**. No puede impedir bloqueos internos
-  del cliente ni retirar datos ya recibidos por Windows.
+- Build real Metro RP2040 y pruebas host con sanitizers superados. El usuario
+  confirma el cierre de TCP-FWM-GPS tras corregir la IP duplicada; no se ha
+  informado de los resultados individuales de todos los ensayos de estrés
+  de banco. No puede impedir bloqueos internos del cliente ni retirar datos
+  ya recibidos por Windows.
 
 Dependencias fijadas, compilación, pruebas y límites:
 [Rev.4.1 en el README del firmware](firmware/arduino/README.md#rev41-transporte-tcp-cooperativo).

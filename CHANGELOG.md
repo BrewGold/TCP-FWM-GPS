@@ -7,6 +7,9 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+- 2026-12-22: el usuario da por terminado TCP-FWM-GPS. La incidencia de
+  conexión conjunta se resolvió al cambiar el portátil de `192.168.1.22`
+  (misma IP que el GPS) a `192.168.1.25`; TCP-IRI-GPS queda pendiente.
 - TCP-IRI-GPS, su documentación y sus pruebas host se han trasladado a
   `anexos/TCP-IRI-GPS/`, sin modificar el firmware FWM ni el comportamiento IRI.
 - Organización de la documentación con un índice para materiales, software,
@@ -26,8 +29,9 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - Diagnóstico asíncrono de 128 bytes, ring 4096 bytes y cierre aislado por
   overflow; estadísticas de cola, coalescencia, caducidad, errores y servicio.
 - Pruebas del sketch/adaptador real con W5500/SPI simulado y sanitizers,
-  regresión host IRI y build real Metro RP2040 superados. Banco Windows/FWM
-  pendiente; no se promete impedir fallos internos del cliente.
+  regresión host IRI y build real Metro RP2040 superados. No se han informado
+  resultados individuales de todos los ensayos de estrés de banco; no se
+  promete impedir fallos internos del cliente.
 - TCP-IRI-GPS como carpeta Arduino autónoma con implementación y parser locales;
   eliminado el antiguo wrapper, sin cambios al firmware FWM.
 - GNSS directo sin IMU, calibración, offset ni estados de promedio/bloqueo.

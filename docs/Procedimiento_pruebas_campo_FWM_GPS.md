@@ -5,7 +5,25 @@ Registrar la revisión **realmente instalada** antes de aplicar sus límites.
 
 ## 1. Objetivo y alcance
 
-Localizar y corregir el fallo del conjunto, separando las revisiones probadas.
+### Resultado confirmado
+
+El 2026-12-22 el usuario confirmó que la incidencia de conexión conjunta
+se resolvió: el portátil y el GPS tenían la misma dirección
+`192.168.1.22`. Se cambió el portátil a `192.168.1.25` y el conjunto
+funcionó. El usuario da **TCP-FWM-GPS por terminado**; queda pendiente
+**TCP-IRI-GPS**, independiente y destinado al movimiento continuo.
+
+Esta resolución corresponde a esa instalación. Antes de usar cualquier IP en
+otra red, confirmar máscara, disponibilidad y dirección de la Compact15.
+No se han comunicado resultados individuales para todas las pruebas del
+procedimiento; no marcarlas como superadas por el cierre del proyecto.
+
+El resto del documento conserva el historial y un procedimiento reutilizable
+para futuras incidencias, no una investigación aún abierta de este caso.
+
+### Historial previo
+
+Se buscaba localizar y corregir el fallo del conjunto, separando las revisiones probadas.
 El historial aclarado por el usuario el 2026-12-03 es:
 
 | Revisión | Prueba comunicada | Resultado / pendiente |
@@ -55,7 +73,7 @@ No se parte de que haya abierto DDC antes de tiempo. Se conserva esa secuencia
 como condición de referencia, no como solución propuesta ni causa confirmada.
 El GPS puede permanecer conectado al switch durante el arranque.
 
-La prioridad de la visita es comparar el tráfico individual con el conjunto,
+Para una nueva incidencia, comparar el tráfico individual con el conjunto,
 verificar las identidades reales y la fuente GPS `Server`, y localizar qué
 comunicación no se establece o se interrumpe al integrar los dos equipos.
 No basta con inicializar: hay que superar ampliamente el minuto en que fallaba

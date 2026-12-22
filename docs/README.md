@@ -18,6 +18,9 @@ estado del proyecto y la selección del firmware, empieza en el
 | Diagnóstico Windows | [DiagTelnetWin](../tools/DiagTelnetWin/README.md) | Cliente del puerto TCP de diagnóstico 15920 |
 | Instalación Dynatest | [Programa FWM](../firmware/Programa_FWM/README.md) | Instaladores externos y orden de instalación |
 
+El PDF del manual de usuario es una edición anterior y no incluye
+necesariamente las últimas aclaraciones de red; consultar la guía Markdown.
+
 ## Materiales y referencias de hardware
 
 Las hojas de datos y esquemas son referencias de componentes, no instrucciones
@@ -49,8 +52,9 @@ referencia; no sustituyen las guías vigentes de arriba.
 ## Software y validación
 
 - **TCP-FWM-GPS Rev.4.1** (`firmware/arduino/RS232-RWM-GPS_V4-1/`) es el
-  firmware FWM actual para Metro RP2040; las pruebas realizadas fueron
-  satisfactorias y Galileo HAS converge con la configuración vigente.
+  firmware FWM actual para Metro RP2040. El usuario da TCP-FWM-GPS por
+  terminado tras resolver el conflicto de IP; Galileo HAS converge con la
+  configuración vigente, según las pruebas anteriores.
 - **TCP-IRI-GPS** ([anexo](../anexos/TCP-IRI-GPS/README.md)) es una aplicación
   independiente; continuar su desarrollo y validación física está pendiente.
 - Las pruebas host y los comandos de compilación/carga se documentan en el

@@ -29,6 +29,11 @@ el puerto **15919**. Usa la IP asignada por la red; si no se asigna ninguna,
 el equipo usa `192.168.1.22`. En ese caso, el ordenador debe estar en la misma
 subred con una dirección distinta.
 
+En la red, **el ordenador, el GPS y la Compact15 deben tener IP diferentes**.
+Por ejemplo, si el GPS usa `192.168.1.22/24`, el ordenador puede usar
+`192.168.1.25/24` solo si esa dirección está libre y la configuración está
+autorizada. Comprueba también la dirección de la Compact15 antes de cambiar nada.
+
 Espera a que el LED verde indique que hay posición. El equipo puede entregar una
 posición sin HAS; si el trabajo requiere esa corrección, espera a que el
 **LED verde quede fijo**. HAS puede tardar en estar disponible, incluso con cielo
@@ -64,7 +69,7 @@ antes de modificar la configuración o reinstalar el programa.
 | El LED verde parpadea rápido de forma persistente | Revisa la conexión del dispositivo de dirección. Si no es accesible o el parpadeo continúa, contacta con el responsable del equipo. |
 | El LED verde parpadea lento y necesitas HAS | Deja el vehículo con vista despejada del cielo y comprueba que la antena admite Galileo E6. Si se borró la configuración del receptor, sigue el apartado de recuperación. |
 | El LED rojo no queda fijo en el punto de medida | Comprueba que el LED verde indique que hay posición y mantén el vehículo detenido hasta que termine el promedio. |
-| Hay posición, pero FWM no la recibe | Revisa el cable Ethernet y que el cliente TCP esté conectado a la IP del equipo por el puerto **15919**. Si se desconectó el cable, vuelve a conectar el cliente. |
+| Hay posición, pero FWM no la recibe | Revisa el cable, que ordenador y GPS tengan IP diferentes y que el cliente TCP esté conectado a la IP del GPS por el puerto **15919**. Si se desconectó el cable, vuelve a conectar el cliente. |
 
 ## Recuperar la configuración del UM980 y Galileo HAS
 

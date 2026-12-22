@@ -150,7 +150,10 @@ Los dobles Ethernet no ofrecen `write/stop/availableForWrite` ni API de servidor
 una vuelta accidental al camino bloqueante hace fallar el build host.
 No son una simulación del stack TCP de Windows ni de los tiempos físicos W5500.
 
-**Banco pendiente**, sin garantías sobre TCP Cliente/FWM:
+El 2026-12-22 el usuario confirmó que TCP-FWM-GPS queda terminado tras
+corregir una IP duplicada entre el portátil y el GPS. Esa confirmación no
+especifica el resultado individual de cada prueba de estrés siguiente; se
+conservan como referencia técnica, sin garantías sobre TCP Cliente/FWM:
 
 1. Inyectar GNSS a 10 Hz; capturar simultáneamente COM2 D2 a 38400/8N1 y
    TCP 15919. Comparar checksum/CRLF, coordenadas, cadencia y fix histórico;
